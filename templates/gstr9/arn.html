@@ -1,0 +1,25 @@
+{% set title = "Update GSTR9 ARN | GST Manager" %}
+{% set page_heading = "Update GSTR9 & 9C ARN No. & Date" %}
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="panel">
+        <div class="panel-header"><h2>Update GSTR9 &amp; 9C ARN No. &amp; Date</h2></div>
+        <form method="post" class="form-stack">
+            <input type="hidden" name="action" value="save">
+            <div class="form-grid">
+                <div class="field field-span-2"><label for="gst_no">GST No</label><input id="gst_no" name="gst_no" type="text" value="{{ form_data.gst_no }}" required></div>
+                <div class="field"><label for="gstr9_arn_no">GSTR9 ARN No.</label><input id="gstr9_arn_no" name="gstr9_arn_no" type="text" value="{{ form_data.gstr9_arn_no }}" list="gstr9-arn-options"></div>
+                <div class="field"><label for="gstr9_filing_date">GSTR9 Filing Date</label><input id="gstr9_filing_date" name="gstr9_filing_date" type="date" value="{{ form_data.gstr9_filing_date }}"></div>
+                <div class="field"><label for="gstr9c_arn_no">GSTR9C ARN No.</label><input id="gstr9c_arn_no" name="gstr9c_arn_no" type="text" value="{{ form_data.gstr9c_arn_no }}" list="gstr9c-arn-options"></div>
+                <div class="field"><label for="gstr9c_filing_date">GSTR9C Filing Date</label><input id="gstr9c_filing_date" name="gstr9c_filing_date" type="date" value="{{ form_data.gstr9c_filing_date }}"></div>
+            </div>
+            <datalist id="gstr9-arn-options">{% for item in arn_exceptions %}<option value="{{ item }}"></option>{% endfor %}</datalist>
+            <datalist id="gstr9c-arn-options">{% for item in arn_exceptions %}<option value="{{ item }}"></option>{% endfor %}</datalist>
+            <div class="form-actions"><button class="button primary" type="submit">Save</button></div>
+        </form>
+    </section>
+    {% include "partials/gstr9_table.html" %}
+    {% set modal_title = "Existing Data Found" %}
+    {% include "partials/password_modal.html" %}
+{% endblock %}

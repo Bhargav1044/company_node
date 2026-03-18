@@ -1,0 +1,39 @@
+{% set title = "Update Form 3B ARN | GST Manager" %}
+{% set page_heading = "Update Form 3B ARN No. & Date" %}
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="panel">
+        <div class="panel-header"><h2>Update Form 3B ARN No. &amp; Date</h2></div>
+        <form method="post" class="form-stack">
+            <input type="hidden" name="action" value="save">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="gst_no">GST No</label>
+                    <input id="gst_no" name="gst_no" type="text" value="{{ form_data.gst_no }}" required data-dependent-source="{{ url_for('api.months') }}" data-dependent-target="month">
+                </div>
+                <div class="field">
+                    <label for="month">Month</label>
+                    <select id="month" name="month" required data-default-options='{{ all_months|tojson }}' data-response-key="months">
+                        <option value="">Select Month</option>
+                        {% for month in (available_months if available_months else all_months) %}
+                            <option value="{{ month }}" {% if form_data.month == month %}selected{% endif %}>{{ month }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="arn_no">Form 3B ARN No.</label>
+                    <input id="arn_no" name="arn_no" type="text" value="{{ form_data.arn_no }}" list="form3b-arn-options" required>
+                    <datalist id="form3b-arn-options">
+                        {% for item in arn_exceptions %}<option value="{{ item }}"></option>{% endfor %}
+                    </datalist>
+                </div>
+                <div class="field"><label for="filing_date">Form 3B Filing Date</label><input id="filing_date" name="filing_date" type="date" value="{{ form_data.filing_date }}" required></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Save</button></div>
+        </form>
+    </section>
+    {% include "partials/gstr1_table.html" %}
+    {% set modal_title = "Data Already Exists" %}
+    {% include "partials/password_modal.html" %}
+{% endblock %}

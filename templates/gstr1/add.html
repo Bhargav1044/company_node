@@ -1,0 +1,49 @@
+{% set title = "Add GSTR1 Data | GST Manager" %}
+{% set page_heading = "Add New Data to GSTR1 & Form 3B" %}
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Add New Data to Master File</h2>
+        </div>
+        <form method="post" class="form-stack">
+            <div class="form-grid">
+                <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" value="{{ form_data.name }}" required></div>
+                <div class="field"><label for="gst_no">GST No</label><input id="gst_no" name="gst_no" type="text" value="{{ form_data.gst_no }}" required></div>
+                <div class="field"><label for="user_id">ID</label><input id="user_id" name="user_id" type="text" value="{{ form_data.user_id }}" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" name="password" type="text" value="{{ form_data.password }}" required></div>
+                <div class="field"><label for="concern_person">Concern Person</label><input id="concern_person" name="concern_person" type="text" value="{{ form_data.concern_person }}" required></div>
+                <div class="field"><label for="contact_no">Contact No.</label><input id="contact_no" name="contact_no" type="text" value="{{ form_data.contact_no }}" required></div>
+                <div class="field"><label for="email_id">Email ID</label><input id="email_id" name="email_id" type="email" value="{{ form_data.email_id }}" required></div>
+                <div class="field">
+                    <label for="periodicity">Periodicity</label>
+                    <select id="periodicity" name="periodicity">
+                        <option value="Monthly" {% if form_data.periodicity == "Monthly" %}selected{% endif %}>Monthly</option>
+                        <option value="Quarterly" {% if form_data.periodicity == "Quarterly" %}selected{% endif %}>Quarterly</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="start_month">Start Month</label>
+                    <select id="start_month" name="start_month" required>
+                        <option value="">Select Month</option>
+                        {% for month in all_months %}
+                            <option value="{{ month }}" {% if form_data.start_month == month %}selected{% endif %}>{{ month }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="end_month">End Month</label>
+                    <select id="end_month" name="end_month" required>
+                        <option value="">Select Month</option>
+                        {% for month in all_months %}
+                            <option value="{{ month }}" {% if form_data.end_month == month %}selected{% endif %}>{{ month }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Submit</button></div>
+        </form>
+    </section>
+    {% include "partials/gstr1_table.html" %}
+{% endblock %}

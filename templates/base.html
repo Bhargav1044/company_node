@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title or "GST Manager" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">GST Manager</div>
+            <nav class="nav">
+                {% for item in navigation %}
+                    {% if item.endpoint %}
+                        {% set item_url = url_for(item.endpoint) %}
+                        <a class="nav-link {% if current_path == item_url %}active{% endif %}" href="{{ item_url }}">
+                            {{ item.name }}
+                        </a>
+                    {% else %}
+                        <div class="nav-group-label">{{ item.name }}</div>
+                        {% for child in item.children %}
+                            {% set child_url = url_for(child.endpoint) %}
+                            <a class="nav-link child {% if current_path == child_url %}active{% endif %}" href="{{ child_url }}">
+                                {{ child.name }}
+                            </a>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h1>{{ page_heading or "GST Manager" }}</h1>
+                    {% if page_description %}
+                        <p class="page-description">{{ page_description }}</p>
+                    {% endif %}
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}" data-flash>
+                                <span>{{ message }}</span>
+                                <button type="button" class="flash-close" data-dismiss-flash>&times;</button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

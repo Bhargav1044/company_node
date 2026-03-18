@@ -1,0 +1,38 @@
+{% set title = "Dashboard | GST Manager" %}
+{% set page_heading = "Dashboard" %}
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="stats-grid">
+        <article class="stat-card blue">
+            <span class="stat-label">GSTR1 &amp; Form 3B Records</span>
+            <strong class="stat-value">{{ stats.gstr1_count }}</strong>
+        </article>
+        <article class="stat-card green">
+            <span class="stat-label">GSTR9 &amp; 9C Records</span>
+            <strong class="stat-value">{{ stats.gstr9_count }}</strong>
+        </article>
+        <article class="stat-card orange">
+            <span class="stat-label">CMP-08 Records</span>
+            <strong class="stat-value">{{ stats.cmp08_count }}</strong>
+        </article>
+        <article class="stat-card teal">
+            <span class="stat-label">GSTR4 Records</span>
+            <strong class="stat-value">{{ stats.gstr4_count }}</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Getting Started</h2>
+        </div>
+        <div class="content-stack">
+            <p>Welcome to the GST Manager application. This Python version keeps the same GST filing workflows and connects to the same Supabase PostgreSQL database.</p>
+            <ul class="list">
+                <li>Use the sidebar to add, search, update, and review GST filing records.</li>
+                <li>Configure <code>DATABASE_URL</code> and <code>FLASK_SECRET_KEY</code> before starting the Flask server.</li>
+                <li>Run the SQL in <code>supabase/migration.sql</code> only if the target database has not already been initialized.</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

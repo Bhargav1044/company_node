@@ -1,0 +1,52 @@
+<section class="panel">
+    <div class="panel-header">
+        <h2>GSTR9 &amp; 9C ARN</h2>
+        <div class="toolbar">
+            <input type="text" class="search-input" placeholder="Search..." data-table-filter="gstr9-table">
+            <button type="button" class="icon-button" data-refresh-page title="Refresh">Refresh</button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table id="gstr9-table" class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>GST No</th>
+                    <th>ID</th>
+                    <th>Password</th>
+                    <th>Concern Person</th>
+                    <th>Contact No.</th>
+                    <th>Email ID</th>
+                    <th>Periodicity</th>
+                    <th>GSTR9 ARN No.</th>
+                    <th>GSTR9 Filing Date</th>
+                    <th>GSTR9C ARN No.</th>
+                    <th>GSTR9C Filing Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if rows %}
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.gst_no }}</td>
+                            <td>{{ row.user_id }}</td>
+                            <td>{{ row.password }}</td>
+                            <td>{{ row.concern_person }}</td>
+                            <td>{{ row.contact_no }}</td>
+                            <td>{{ row.email_id }}</td>
+                            <td>{{ row.periodicity }}</td>
+                            <td>{{ row.gstr9_arn_no or "-" }}</td>
+                            <td>{{ row.gstr9_filing_date or "-" }}</td>
+                            <td>{{ row.gstr9c_arn_no or "-" }}</td>
+                            <td>{{ row.gstr9c_filing_date or "-" }}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="12" class="empty-state">No data found</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    <div class="table-foot">Showing {{ rows|length }} records</div>
+</section>

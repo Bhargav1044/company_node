@@ -1,0 +1,25 @@
+{% set title = "Update GSTR4 ARN | GST Manager" %}
+{% set page_heading = "Update GSTR4 ARN No. & Date" %}
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="panel">
+        <div class="panel-header"><h2>Update GSTR4 ARN No. &amp; Date</h2></div>
+        <form method="post" class="form-stack">
+            <input type="hidden" name="action" value="save">
+            <div class="form-grid">
+                <div class="field"><label for="gst_no">GST No</label><input id="gst_no" name="gst_no" type="text" value="{{ form_data.gst_no }}" required></div>
+                <div class="field">
+                    <label for="arn_no">GSTR4 ARN No.</label>
+                    <input id="arn_no" name="arn_no" type="text" value="{{ form_data.arn_no }}" list="gstr4-arn-options" required>
+                    <datalist id="gstr4-arn-options">{% for item in arn_exceptions %}<option value="{{ item }}"></option>{% endfor %}</datalist>
+                </div>
+                <div class="field"><label for="filing_date">GSTR4 Filing Date</label><input id="filing_date" name="filing_date" type="date" value="{{ form_data.filing_date }}" required></div>
+            </div>
+            <div class="form-actions"><button class="button primary" type="submit">Save</button></div>
+        </form>
+    </section>
+    {% include "partials/gstr4_table.html" %}
+    {% set modal_title = "Data Already Exists" %}
+    {% include "partials/password_modal.html" %}
+{% endblock %}

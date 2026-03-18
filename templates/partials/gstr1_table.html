@@ -1,0 +1,56 @@
+<section class="panel">
+    <div class="panel-header">
+        <h2>GSTR1 &amp; Form 3B ARN</h2>
+        <div class="toolbar">
+            <input type="text" class="search-input" placeholder="Search..." data-table-filter="gstr1-table">
+            <button type="button" class="icon-button" data-refresh-page title="Refresh">Refresh</button>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table id="gstr1-table" class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>GST No</th>
+                    <th>ID</th>
+                    <th>Password</th>
+                    <th>Concern Person</th>
+                    <th>Contact No.</th>
+                    <th>Email ID</th>
+                    <th>Periodicity</th>
+                    <th>Month</th>
+                    <th>GSTR1 ARN No.</th>
+                    <th>GSTR1 Filing Date</th>
+                    <th>Form 3B ARN No.</th>
+                    <th>Form 3B Filing Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if rows %}
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.name }}</td>
+                            <td>{{ row.gst_no }}</td>
+                            <td>{{ row.user_id }}</td>
+                            <td>{{ row.password }}</td>
+                            <td>{{ row.concern_person }}</td>
+                            <td>{{ row.contact_no }}</td>
+                            <td>{{ row.email_id }}</td>
+                            <td>{{ row.periodicity }}</td>
+                            <td>{{ row.month }}</td>
+                            <td>{{ row.gstr1_arn_no or "-" }}</td>
+                            <td>{{ row.gstr1_filing_date or "-" }}</td>
+                            <td>{{ row.form3b_arn_no or "-" }}</td>
+                            <td>{{ row.form3b_filing_date or "-" }}</td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="13" class="empty-state">No data found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+    <div class="table-foot">Showing {{ rows|length }} records</div>
+</section>
